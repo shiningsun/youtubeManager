@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Manager</title>
+    <link rel="stylesheet" href="/static/style.css?v=2">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📺 YouTube Manager</h1>
+            <p class="subtitle">Upload podcasts to YouTube</p>
+        </header>
+
+        <!-- Auth Section -->
+        <section class="auth-section">
+            <div id="auth-status">
+                <div class="loading">Checking authentication status...</div>
+            </div>
+        </section>
+
+        <!-- Podcast List Section -->
+        <section class="podcast-section">
+            <h2>Available Podcasts</h2>
+            <p class="info">Podcasts are scanned from: <code>E:\artificalBrain\outputs\audio</code></p>
+            
+            <div id="podcast-list">
+                <div class="loading">Loading podcasts...</div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Upload Modal -->
+    <div id="upload-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Upload to YouTube</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="upload-info"></div>
+                
+                <div class="form-group">
+                    <label for="privacy-status">Privacy Status:</label>
+                    <select id="privacy-status" class="form-control">
+                        <option value="private">Private</option>
+                        <option value="unlisted">Unlisted</option>
+                        <option value="public">Public</option>
+                    </select>
+                </div>
+                
+                <div id="upload-progress" class="upload-progress hidden">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                    <p id="upload-status">Uploading...</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmUpload()" id="upload-btn">Upload</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js?v=3"></script>
+</body>
+</html>
